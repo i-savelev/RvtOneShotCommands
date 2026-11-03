@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35312.102
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RvtOneShotCommands", "RvtOneShotCommands\RvtOneShotCommands.csproj", "{7F02A9BB-03F0-47CF-A9DE-8577401BA07E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7F02A9BB-03F0-47CF-A9DE-8577401BA07E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7F02A9BB-03F0-47CF-A9DE-8577401BA07E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7F02A9BB-03F0-47CF-A9DE-8577401BA07E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7F02A9BB-03F0-47CF-A9DE-8577401BA07E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {20C61476-1379-4CDB-8696-3F2A35B506B3}
+	EndGlobalSection
+EndGlobal
