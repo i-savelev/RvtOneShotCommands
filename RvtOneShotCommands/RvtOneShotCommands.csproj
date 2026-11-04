@@ -55,6 +55,7 @@
   <ItemGroup>
     <Compile Include="BatchGeometryCutCommand.cs" />
     <Compile Include="CopyAreaRoomParametersCommand.cs" />
+    <Compile Include="CreateBoundaryLinesCommand.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
