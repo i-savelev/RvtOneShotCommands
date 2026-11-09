@@ -19,7 +19,7 @@ namespace BatchGeometryCut
     [Transaction(TransactionMode.Manual)]
     public class BatchGeometryCutCommand : IExternalCommand
     {
-        public static string IS_TAB_NAME => "Commands";
+        public static string IS_TAB_NAME => "АГР";
         public static string IS_NAME => "Пакетное вырезание";
         public static string IS_IMAGE => "BatchGeometryCut.Resources.cut.png";
         public static string IS_DESCRIPTION =>

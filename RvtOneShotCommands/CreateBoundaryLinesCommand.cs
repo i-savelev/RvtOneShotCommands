@@ -13,7 +13,7 @@ using static RevitLogger.Logger;
 [Transaction(TransactionMode.Manual)]
 public class CreateBoundaryLinesCommand : IExternalCommand
 {
-    public static string IS_TAB_NAME => "Работа с помещениями";
+    public static string IS_TAB_NAME => "АГР";
     public static string IS_NAME => "Создать линии границ";
     public static string IS_IMAGE => "CreateBoundaryLines";
     public static string IS_DESCRIPTION =>
