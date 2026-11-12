@@ -2,6 +2,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Xml.Linq;
 using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
@@ -65,7 +67,7 @@ namespace RevitAnalyticalModelOff
                 var stats = new Statistics();
 
                 List<Element> targetElements =
-                    CollectElements(doc);
+                    (List<Element>)CollectElements(doc);
 
                 stats.Found = targetElements.Count;
 
@@ -158,39 +160,59 @@ namespace RevitAnalyticalModelOff
                     commandData.Application.ActiveUIDocument != null);
         }
 
-        /// <summary>
-        /// Собирает все экземпляры элементов заданных категорий.
-        /// </summary>
-        private static List<Element> CollectElements(Document doc)
+        private static IList<Element> CollectElements(Document doc)
         {
-            var result = new List<Element>();
+            var elements = new List<Element>();
 
-            BuiltInCategory[] categories =
-            {
+            CollectByCategory(
+                doc,
                 BuiltInCategory.OST_Walls,
+                elements);
+
+            CollectByCategory(
+                doc,
                 BuiltInCategory.OST_Floors,
+                elements);
+
+            CollectByCategory(
+                doc,
                 BuiltInCategory.OST_StructuralFoundation,
-                BuiltInCategory.OST_StructuralFraming
-            };
+                elements);
 
-            foreach (BuiltInCategory category in categories)
+            CollectByCategory(
+                doc,
+                BuiltInCategory.OST_StructuralFraming,
+                elements);
+
+            return elements;
+        }
+
+        /// <summary>
+        /// Собирает экземпляры элементов заданной категории.
+        /// </summary>
+        private static void CollectByCategory(
+            Document doc,
+            BuiltInCategory category,
+            IList<Element> elements)
+        {
+            Logger.Info(
+                $"Поиск категории: {category}, ID={(int)category}");
+
+            var found = new FilteredElementCollector(doc)
+                .WhereElementIsNotElementType()
+                .OfCategory(category)
+                .ToElements();
+
+            Logger.Info(
+                $"Категория {category}: найдено {found.Count}");
+
+            foreach (Element element in found)
             {
-                Logger.Debug(
-                    $"[CollectElements] Поиск категории: {category}");
-
-                var collector = new FilteredElementCollector(doc)
-                    .OfCategory(category)
-                    .WhereElementIsNotElementType();
-
-                IList<Element> found = collector.ToElements();
-
-                Logger.Info(
-                    $"[CollectElements] Категория {category}: {found.Count}");
-
-                result.AddRange(found);
+                if (!elements.Any(x => x.Id == element.Id))
+                {
+                    elements.Add(element);
+                }
             }
-
-            return result;
         }
 
         /// <summary>
