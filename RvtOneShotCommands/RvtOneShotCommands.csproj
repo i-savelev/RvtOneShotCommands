@@ -55,6 +55,7 @@
   <ItemGroup>
     <Compile Include="BatchGeometryCutCommand.cs" />
     <Compile Include="CalculateToposolidAreaCommand.cs" />
+    <Compile Include="RevitAnalyticalModelOff.cs" />
     <Compile Include="CopyAreaRoomParametersCommand.cs" />
     <Compile Include="CreateBoundaryLinesCommand.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
