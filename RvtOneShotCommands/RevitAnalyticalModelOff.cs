@@ -183,6 +183,8 @@ namespace RevitAnalyticalModelOff
                 doc,
                 BuiltInCategory.OST_StructuralFraming,
                 elements);
+            CollectByCategory(doc, BuiltInCategory.OST_Columns, elements);
+            CollectByCategory(doc, BuiltInCategory.OST_StructuralColumns, elements);
 
             return elements;
         }
